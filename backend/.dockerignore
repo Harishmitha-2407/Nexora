@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+model_cache/
+private_media/
+staticfiles/
+*.sqlite3
+.git/
