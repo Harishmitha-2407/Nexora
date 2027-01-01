@@ -7,3 +7,5 @@ private_media/
 staticfiles/
 *.sqlite3
 .git/
+.env
+.env.*

@@ -29,10 +29,9 @@ def save_private_bytes(content: bytes, subfolder: str, filename: str) -> str:
 def get_private_file_path(relative_path: str) -> Path:
     base = Path(settings.PRIVATE_MEDIA_ROOT).resolve()
     candidate = (base / relative_path).resolve()
-    if not str(candidate).startswith(str(base)):
+    if not candidate.is_relative_to(base) or candidate == base:
         raise ValueError("Invalid private media path traversal attempt.")
     return candidate
-
 
 def delete_private_file(relative_path: str) -> None:
     if not relative_path:

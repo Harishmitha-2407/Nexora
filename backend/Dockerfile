@@ -16,9 +16,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements/ /app/requirements/
+
 RUN pip install --upgrade pip && \
     pip install torch==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu && \
-    pip install -r /app/requirements/dev.txt && \
+    pip install -c /app/requirements/constraints.txt -r /app/requirements/prod.txt && \
     python -m spacy download en_core_web_sm
 
 COPY . /app/
@@ -26,3 +27,5 @@ COPY . /app/
 RUN mkdir -p /app/private_media /app/model_cache /app/staticfiles
 
 EXPOSE 8000
+
+CMD ["sh", "-c", "python manage.py collectstatic --noinput && daphne -b 0.0.0.0 -p ${PORT:-8000} config.asgi:application"]
